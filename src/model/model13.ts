@@ -9,7 +9,10 @@ export class Bird {
   }
 }
 
-
 export class Penguin extends Bird {
-
+  override fly(): Penguin {
+    // это кстати нарушение L в SOLID
+    console.log("Cannot fly");
+    return this;
+  }
 }
