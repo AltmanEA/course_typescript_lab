@@ -4,5 +4,5 @@
 
 export function safeDivide(a: number, b: number): number | null {
   // Ваш код здесь (3-4 строки)
-  return a / b;
+  return b === 0 ? null : a / b;
 }
