@@ -4,5 +4,13 @@
 
 export function parseJsonSafely(jsonString: string): any | null {
   // Ваш код здесь (3-5 строк)
-  return JSON.parse(jsonString);
+  const log = (err: string): void => {
+    console.error(err);
+  };
+  try {
+    return JSON.parse(jsonString);
+  } catch (exp) {
+    log(`Ошибка парсинга: ${exp}`);
+    return null;
+  }
 }
