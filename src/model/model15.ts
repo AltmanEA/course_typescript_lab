@@ -9,10 +9,10 @@ export class Account {
   }
 }
 
-
 export class PremiumAccount extends Account {
   override withdraw(amount: number): void {
-    
+    // М неп должны ослаблять условие родительского класса. Почему-то
+    if (amount <= 0) throw new Error("Amount must be positive");
     console.log(`Premium withdrawal: ${amount}`);
   }
 }
