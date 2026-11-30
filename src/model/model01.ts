@@ -14,4 +14,14 @@ export class Animal {
   }
 }
 
-export class Dog 
+export class Dog extends Animal{
+  // Тут наверное ничего name: string;
+
+  constructor(name: string){
+    super(name);
+  }
+
+  bark(): void{
+    console.log("Woof!")
+  } 
+}
