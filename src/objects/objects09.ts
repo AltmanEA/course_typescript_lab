@@ -3,9 +3,10 @@
 */
 
 export const point = {
-	x: 0,
-	y: 0,
-	move: function (dx: number, dy: number) {
-	}
+  x: 0,
+  y: 0,
+  move: function (dx: number, dy: number): void {
+    this.x += dx;
+    this.y += dy;
+  },
 };
-
