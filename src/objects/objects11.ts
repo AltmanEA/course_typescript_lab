@@ -1,15 +1,22 @@
 /* 
-	Функция add должна добавлять переданное значение к предыдущему значению, но она работает некорректно. Почему? Исправьте ее.
+	Функция add должна добавлять переданное значение к предыдущему значению, но она работает некорректно. 
+    Почему? Исправьте ее.
 */
 
 const calculator = {
-    previousValue: 0,
-    add(value: number) {
-        return this.previousValue += value;
-    }
+  previousValue: 0,
+  add(value: number) {
+    return (this.previousValue += value);
+  },
 };
 
+export function _add(value: number) {
+  // Кажется тут мы потеряли контекст у функции, т.е. ссылку на calculator
+  const adder = calculator.add;
+  return adder(value);
+}
+
 export function add(value: number) {
-	const adder = calculator.add;
-	return adder(value); 	
+  // Кажется тут мы потеряли контекст у функции, т.е. ссылку на calculator
+  return calculator.add(value);
 }
