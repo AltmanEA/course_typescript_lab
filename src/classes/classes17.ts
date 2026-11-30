@@ -1,5 +1,11 @@
 /* 	
-	Реализуйте методы moveTo(передвигает нижний левый угол квадрата в указанную координату) и getMaxX (возвращает максимальное значение X координаты правого верхнего угла) класса Square
+	Реализуйте методы 
+    moveTo
+    (передвигает нижний левый угол квадрата в указанную координату) и 
+    
+    getMaxX 
+    (возвращает максимальное значение X координаты правого верхнего угла) 
+  класса Square
 */
 
 export class Point {
@@ -27,9 +33,13 @@ export class Square implements Figure {
     this.point2 = point2;
   }
   moveTo(point: Point) {
-	
+    this.point2.x += point.x - this.point1.x;
+    this.point2.y += point.y - this.point1.y;
+    // Не будем заменять левую точку а обновим ее координаты
+    this.point1.x = point.x;
+    this.point1.y = point.y;
   }
   getMaxX() {
-
+    return this.point2.x;
   }
 }
