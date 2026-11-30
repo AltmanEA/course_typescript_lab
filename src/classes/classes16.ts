@@ -1,5 +1,6 @@
 /* 
-	Реализовать класс Complex (комплексное число) по описанию типа ComplexType (включить конструктор и метод sum).
+	Реализовать класс Complex (комплексное число) 
+	по описанию типа ComplexType (включить конструктор и метод sum).
 */
 
 type ComplexType = { 
@@ -9,6 +10,16 @@ type ComplexType = {
 };
 
 export class Complex implements ComplexType {
+	real: number; 
+	imag: number;
 
+	constructor(real: number, imag: number){
+		this.real = real
+		this.imag = imag
+	}
+
+	sum(other: Complex): Complex {
+		return new Complex(this.real + other.real, this.imag + other.imag)
+	}
 }
 
