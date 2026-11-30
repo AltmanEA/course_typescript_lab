@@ -1,5 +1,6 @@
 /* 	
-	В объекте user создать метод equal, который будет проверять структурное равенство объектов. При передачи аргументов метод должен возвращать копию объекта с новыми значениями свойств. 
+	В объекте user создать метод equal, который будет проверять структурное равенство объектов.
+  При передачи аргументов метод должен возвращать копию объекта с новыми значениями свойств. 
 */
 
 export type Address = {
@@ -19,10 +20,7 @@ const address = {
   street: "Main Street",
   building: 123,
   equal(other: Address) {
-	return (
-		this.street === other.street &&
-		this.building === other.building
-	);
+    return this.street === other.street && this.building === other.building;
   },
 };
 
@@ -31,6 +29,10 @@ export const user: User = {
   age: 30,
   address: address,
   equal(other: User) {
-	  return true;
+    return (
+      this.name === other.name &&
+      this.age === other.age &&
+      this.address.equal(other.address)
+    );
   },
 };
