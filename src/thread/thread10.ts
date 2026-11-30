@@ -3,9 +3,12 @@
 */
 
 export class NestedValidationError extends Error {
-  constructor(message: string, public path: string[]) {
+  constructor(
+    message: string,
+    public path: string[],
+  ) {
     super(message);
-    this.name = 'NestedValidationError';
+    this.name = "NestedValidationError";
   }
 }
 
@@ -22,9 +25,24 @@ export interface Person {
 
 export function validatePerson(person: Person): void {
   // Ваш код здесь (10-12 строк)
-  // Проверить name (не пустой)
-  // Проверить age (>= 0)
-  // Проверить address.street (не пустой)
-  // Проверить address.city (не пустой)
   // Для ошибок указать путь в path
+  // Проверить name (не пустой)
+  if (!person.name) {
+    throw new NestedValidationError("Name is required", ["name"]);
+  }
+  // Проверить age (>= 0)
+  if (person.age < 0) {
+    throw new NestedValidationError("Age must be > 0", ["age"]);
+  }
+  // Проверить address.street (не пустой)
+  if (!person.address?.street) {
+    throw new NestedValidationError("Street is required", [
+      "address",
+      "street",
+    ]);
+  }
+  // Проверить address.city (не пустой)
+  if (!person.address?.city) {
+    throw new NestedValidationError("City is required", ["address", "city"]);
+  }
 }
