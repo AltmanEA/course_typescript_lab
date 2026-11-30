@@ -4,5 +4,6 @@
 */
 
 export function palindrome_check(word) {
-	return true;
+	let wrd = word.toLowerCase();
+	return wrd.split("").reverse().join("") === wrd
 }
