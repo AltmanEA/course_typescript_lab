@@ -1,5 +1,6 @@
 /* 
-	Класс SafeLogger может ослабить постусловия - при пустом сообщении не выбрасывать исключение, а просто не логировать.
+	Класс SafeLogger может ослабить постусловия - при пустом сообщении не выбрасывать исключение,
+  а просто не логировать.
 */
 
 export class Logger {
@@ -11,7 +12,6 @@ export class Logger {
 
 export class SafeLogger extends Logger {
   override log(message: string): void {
-     
-    console.log(message);
+    if (message) console.log(message);
   }
 }
