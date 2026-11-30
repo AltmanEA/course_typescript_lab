@@ -3,10 +3,9 @@
 */
 
 export type Comparable = {
-	greaterThan: (other: Comparable) => boolean
-}
+  greaterThan: (other: Comparable) => boolean;
+};
 
 export function maxOf<T extends Comparable>(a: T[]): T {
-	return a[0];
-	
+  return a.reduce((max, curr) => (curr.greaterThan(max) ? curr : max));
 }
