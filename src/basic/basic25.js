@@ -3,5 +3,9 @@
 */
 
 export function removeFirstOccurrence (arr, value) {
-  return arr
+	let ind = arr.indexOf(value);
+	if (ind !== -1)
+		arr.splice(ind, 1)
+
+  return arr 
 }
